@@ -46,6 +46,38 @@ def login_page():
 
 def show_main_page():
     username = st.session_state.get('username', 'User')
+    
+    # Theme toggle in sidebar
+    with st.sidebar:
+        st.markdown("### 🎨 Theme Settings")
+        if 'theme' not in st.session_state:
+            st.session_state.theme = 'light'
+        
+        if st.button("🌓 Toggle Dark/Light Mode"):
+            st.session_state.theme = 'dark' if st.session_state.theme == 'light' else 'light'
+            st.rerun()
+        
+        st.markdown("---")
+        st.markdown("### 📊 Analytics Dashboards")
+        if st.button("📈 KPI Dashboard"):
+            st.switch_page("pages/Dashboard.py")
+        if st.button("🔍 Analytics Hub"):
+            st.switch_page("pages/Analytics_Hub.py")
+        
+        st.markdown("---")
+        st.markdown("### 🎓 Management & Economics")
+        if st.button("📊 Economics Analysis"):
+            st.switch_page("pages/economics_analysis.py")
+        if st.button("🎯 Strategic Analysis"):
+            st.switch_page("pages/strategic_analysis.py")
+        
+        st.markdown("---")
+        st.info("""
+        **💡 Quick Guide:**
+        
+        Use Streamlit's sidebar menu to navigate between pages, or click the cards below.
+        """)
+    
     st.markdown(
         "<div style='background: linear-gradient(90deg,#0d47a1,#42a5f5); padding:14px; border-radius:8px'>"
         f"<h2 style='color: white; margin:0'>Hi {username},</h2>"
@@ -54,7 +86,9 @@ def show_main_page():
         "</div>",
         unsafe_allow_html=True,
     )
-    col1, b, col2 = st.columns(3)
+    
+    # Main navigation buttons
+    col1, col2 = st.columns(2)
     with col1:
         if st.button("Inventory & Stock Management"):
             st.session_state.page = 'inventory'
@@ -65,6 +99,62 @@ def show_main_page():
             st.session_state.page = 'forecast'
             return
         st.info("Access demand signals, forecasting tools and planning guidance for multi-service operations.")
+    
+    # Additional navigation row for analytics pages
+    st.markdown("### 📊 Advanced Analytics & Dashboards")
+    col3, col4 = st.columns(2)
+    
+    with col3:
+        st.markdown("""
+        <div style='background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                    padding: 20px; border-radius: 10px; margin: 10px 0;'>
+            <h4 style='color: white; margin: 0;'>📊 KPI Dashboard</h4>
+            <p style='color: rgba(255,255,255,0.9); margin: 10px 0;'>
+            View real-time metrics, inventory health scores, and RFID activity feed
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+        st.markdown("**Navigate to:** `pages/Dashboard.py` in the sidebar")
+    
+    with col4:
+        st.markdown("""
+        <div style='background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); 
+                    padding: 20px; border-radius: 10px; margin: 10px 0;'>
+            <h4 style='color: white; margin: 0;'>📈 Analytics Hub</h4>
+            <p style='color: rgba(255,255,255,0.9); margin: 10px 0;'>
+            Explore demand heatmaps, correlations, forecasts, and treemap visualizations
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+        st.markdown("**Navigate to:** `pages/Analytics_Hub.py` in the sidebar")
+    
+    # Economics and Strategic Analysis section
+    st.markdown("### 🎓 Management & Economics Analysis")
+    col5, col6 = st.columns(2)
+    
+    with col5:
+        st.markdown("""
+        <div style='background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); 
+                    padding: 20px; border-radius: 10px; margin: 10px 0;'>
+            <h4 style='color: white; margin: 0;'>📊 Economics Analysis</h4>
+            <p style='color: rgba(255,255,255,0.9); margin: 10px 0;'>
+            Demand-supply equilibrium, price elasticity calculator, and market dynamics
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+        st.markdown("**Navigate to:** `pages/economics_analysis.py` in the sidebar")
+    
+    with col6:
+        st.markdown("""
+        <div style='background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); 
+                    padding: 20px; border-radius: 10px; margin: 10px 0;'>
+            <h4 style='color: white; margin: 0;'>🎯 Strategic Analysis</h4>
+            <p style='color: rgba(255,255,255,0.9); margin: 10px 0;'>
+            BCG Matrix, Porter's Five Forces, and competitive strategy recommendations
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+        st.markdown("**Navigate to:** `pages/strategic_analysis.py` in the sidebar")
 
 if __name__ == "__main__":
     main()

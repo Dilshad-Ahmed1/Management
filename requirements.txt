@@ -4,3 +4,9 @@ Pillow
 numpy
 scikit-learn
 matplotlib
+plotly
+seaborn
+streamlit-extras
+streamlit-lottie
+kaleido
+reportlab
