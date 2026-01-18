@@ -8,7 +8,7 @@ echo ============================================================
 echo.
 
 REM Change to the script directory
-cd /d "%~dp0"
+cd /d "%~dp0"`
 
 REM Check if Python is installed
 python --version >nul 2>&1

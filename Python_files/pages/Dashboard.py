@@ -311,31 +311,7 @@ with col_gauge:
     
     st.plotly_chart(fig_gauge, use_container_width=True)
 
-with col_activity:
-    st.markdown("### 🔔 Recent RFID Activity")
-    
-    # Get last 10 RFID scans
-    if not rfid_df.empty:
-        recent_scans = rfid_df.sort_values('Time', ascending=False).head(10)
-        
-        activity_html = '<div class="activity-feed">'
-        
-        for idx, row in recent_scans.iterrows():
-            time_str = row['Time'].strftime('%H:%M:%S')
-            date_str = row['Time'].strftime('%b %d')
-            
-            activity_html += f"""
-            <div class="activity-item">
-                <div class="activity-time">🕐 {time_str} - {date_str}</div>
-                <div class="activity-product">{row['Product']}</div>
-                <div class="activity-qty">Quantity: {row['Qty']} units</div>
-            </div>
-            """
-        
-        activity_html += '</div>'
-        st.markdown(activity_html, unsafe_allow_html=True)
-    else:
-        st.info("No recent RFID scan activity")
+
 
 # Add inventory breakdown chart
 st.markdown("### 📦 Current Inventory Breakdown")

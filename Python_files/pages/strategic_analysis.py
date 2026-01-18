@@ -762,19 +762,22 @@ col_strat1, col_strat2, col_strat3 = st.columns(3)
 for idx, (col, strategy) in enumerate(zip([col_strat1, col_strat2, col_strat3], strategies)):
     with col:
         is_best = idx == 0
+        badge_html = '<div class="best-fit-badge">⭐ BEST FIT</div>' if is_best else ''
+        actions_html = ''.join([f'<li>{action}</li>' for action in strategy['actions']])
         
-        st.markdown(f"""
+        html_content = f"""
         <div class="strategy-card">
             <h3>{strategy['icon']} {strategy['name']}</h3>
-            {'<div class="best-fit-badge">⭐ BEST FIT</div>' if is_best else ''}
+            {badge_html}
             <p><b>Match Score:</b> {strategy['score']:.1f}/10</p>
             <p>{strategy['description']}</p>
             <p><b>Action Items:</b></p>
             <ul>
-                {''.join([f'<li>{action}</li>' for action in strategy['actions']])}
+                {actions_html}
             </ul>
         </div>
-        """, unsafe_allow_html=True)
+        """
+        st.markdown(html_content, unsafe_allow_html=True)
 
 # SECTION 4: PRODUCT LIFECYCLE ANALYSIS
 st.markdown("---")
